@@ -1,0 +1,18 @@
+
+# Local Python environments and generated package metadata
+.venv/
+venv/
+env/
+**/__pycache__/
+*.py[cod]
+# Local secrets (keep checked-in example templates)
+.env*
+!.env.example
+!**/.env.example
+# Generated files and local logs
+*.egg-info/
+*.tsbuildinfo
+logs/
+# Frontend dependencies and builds
+frontend/node_modules/
+frontend/dist/
