@@ -32,13 +32,7 @@ export type PlanResponse = {
   status: string;
 };
 
-function resolveApiBaseUrl(configuredUrl?: string): string {
-  const base = configuredUrl?.trim().replace(/\/+$/, '');
-  if (!base) return '/api/v1';
-  return /\/api\/v1$/i.test(base) ? base : `${base}/api/v1`;
-}
-
-export const apiBaseUrl = resolveApiBaseUrl(import.meta.env.VITE_API_BASE_URL);
+export const apiBaseUrl = '/api/v1';
 
 export async function createPlan(request: PlanRequest): Promise<PlanResponse> {
   const response = await fetch(`${apiBaseUrl}/plans`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(request) });
