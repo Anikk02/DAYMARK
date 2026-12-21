@@ -2,7 +2,8 @@
 
 Copy the repository root `.env.example` to `.env` for local backend development. Keep provider credentials on the backend and out of frontend variables.
 
-- `DATABASE_URL`: PostgreSQL connection string; the local database is `what_can_i_do`.
+- `DATABASE_URL`: PostgreSQL connection string; the local database is `what_can_i_do`. For Neon app traffic, use its pooled connection URL (hostname contains `-pooler`) with TLS enabled. Standard `postgresql://` URLs are normalized to the installed psycopg 3 driver.
+- `DIRECT_DATABASE_URL`: optional direct PostgreSQL URL used only by Alembic migrations. Set this to Neon's non-pooled URL while `DATABASE_URL` uses the pooled URL. Leave blank for local PostgreSQL or when a direct migration URL is not needed.
 - `GOOGLE_MAPS_API_KEY` or `GOOGLE_MAPS_API_KEYS`: Google Places API (New), Routes API, and Geocoding API credentials. Enable these APIs in the Google Cloud project for place search, travel time estimates, and readable current-location addresses.
 - `OPENROUTER_API_KEY` or `OPENROUTER_API_KEYS`: OpenRouter credentials for itinerary generation.
 - `LLM_PROVIDER`: currently `openrouter`.

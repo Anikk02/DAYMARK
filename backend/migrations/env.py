@@ -5,11 +5,12 @@ from alembic import context
 from sqlalchemy import engine_from_config, pool
 
 from app.db.base import Base
+from app.db.urls import normalize_database_url
 from app.models import conversation  # noqa: F401
 
 config = context.config
 
-# Read DATABASE_URL from the process environment, or from the repository-root
+# Read migration and app URLs from the process environment, or from the repository-root
 # .env without importing application settings (Alembic stays independent of Pydantic).
 root_env = Path(__file__).resolve().parents[2] / ".env"
 if root_env.exists():
@@ -17,10 +18,12 @@ if root_env.exists():
         line = line.strip()
         if line and not line.startswith("#") and "=" in line:
             key, value = line.split("=", 1)
-            if key.strip() == "DATABASE_URL" and "DATABASE_URL" not in os.environ:
-                os.environ["DATABASE_URL"] = value.strip().strip("\"'")
+            key = key.strip()
+            if key in {"DATABASE_URL", "DIRECT_DATABASE_URL"} and key not in os.environ:
+                os.environ[key] = value.strip().strip("\"'")
 
-database_url = os.environ.get("DATABASE_URL", "postgresql+psycopg://postgres:change_me@localhost:5432/what_can_i_do")
+database_url = os.environ.get("DIRECT_DATABASE_URL") or os.environ.get("DATABASE_URL", "postgresql+psycopg://postgres:change_me@localhost:5432/what_can_i_do")
+database_url = normalize_database_url(database_url)
 config.set_main_option("sqlalchemy.url", database_url.replace("%", "%%"))
 target_metadata = Base.metadata
 

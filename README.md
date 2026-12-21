@@ -69,14 +69,14 @@ npm install
 cd ..
 ```
 
-Create the local PostgreSQL database named `what_can_i_do`, then copy `.env.example` to `.env` in the repository root:
+For local development, create a PostgreSQL database named `what_can_i_do`. For deployment, create a Neon project instead. Copy `.env.example` to `.env` in the repository root:
 
 ```powershell
 psql -U postgres -c "CREATE DATABASE what_can_i_do;"
 Copy-Item .env.example .env
 ```
 
-Set your database password and provider credentials in `.env`; never put provider secrets in frontend variables or commit the file. The supported configuration fields are documented in [docs/environment.md](docs/environment.md).
+Set your database and provider credentials in `.env`; never put provider secrets in frontend variables or commit the file. For Neon, use the pooled URL for `DATABASE_URL` and (for migrations) the direct URL for `DIRECT_DATABASE_URL`. Both Neon URLs should retain the TLS query parameters provided by Neon. Standard `postgresql://` URLs are adapted to psycopg 3 by the backend. See Neon's [connection pooling guidance](https://neon.com/docs/connect/connection-pooling) and [secure connection guidance](https://neon.com/docs/connect/connect-securely). The supported configuration fields are documented in [docs/environment.md](docs/environment.md).
 
 Apply the database schema through Alembic from the repository root:
 

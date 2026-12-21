@@ -6,6 +6,7 @@ class Settings(BaseSettings):
 
     app_env: str = "development"
     database_url: str = "postgresql+psycopg://postgres:change_me@localhost:5432/what_can_i_do"
+    direct_database_url: str = ""
     cors_origins: str = "http://localhost:5173"
     provider_api_keys: str = ""
     google_maps_api_key: str = ""
