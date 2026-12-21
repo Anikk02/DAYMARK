@@ -102,6 +102,20 @@ Run the frontend command from `frontend/`. Vite proxies `/api` requests to FastA
 
 For an HTTPS browser session during local development, expose the Vite server with ngrok (`ngrok http 5173`). The Vite proxy keeps API calls on the same browser origin. Browser location permission is still required.
 
+### Render deployment
+
+Deploy the API as a Render **Web Service** with `backend/` as its Root Directory:
+
+| Setting | Value |
+| --- | --- |
+| Build Command | `pip install -r requirements.txt` |
+| Pre-deploy Command | `alembic upgrade head` |
+| Start Command | `uvicorn app.main:app --host 0.0.0.0 --port $PORT` |
+
+Add `DATABASE_URL` as Neon's pooled connection string and `DIRECT_DATABASE_URL` as its direct connection string. Also set `OPENROUTER_API_KEY`, the required Google Maps API key, and `CORS_ORIGINS` to the deployed frontend's exact origin. Configure these as Render environment variables; do not commit them. Render's pre-deploy command is available on paid web services, private services, and background workers. If using a free web service, run Alembic from a trusted local environment with `DIRECT_DATABASE_URL` set before deploying, and repeat that for schema changes.
+
+Deploy the frontend as a separate Render **Static Site** with `frontend/` as its Root Directory. Use `npm ci && npm run build` as the Build Command and `dist` as the Publish Directory. Set `VITE_API_BASE_URL` to the deployed API base, such as `https://your-api.onrender.com/api/v1`, then include the static site's origin in the API service's `CORS_ORIGINS`. See [Render's FastAPI deployment guide](https://render.com/docs/deploy-fastapi) and [deploy command reference](https://render.com/docs/deploys).
+
 ## Project structure
 
 ```text
