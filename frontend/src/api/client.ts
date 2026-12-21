@@ -32,10 +32,16 @@ export type PlanResponse = {
   status: string;
 };
 
-const baseUrl = import.meta.env.VITE_API_BASE_URL ?? '/api/v1';
+function resolveApiBaseUrl(configuredUrl?: string): string {
+  const base = configuredUrl?.trim().replace(/\/+$/, '');
+  if (!base) return '/api/v1';
+  return /\/api\/v1$/i.test(base) ? base : `${base}/api/v1`;
+}
+
+export const apiBaseUrl = resolveApiBaseUrl(import.meta.env.VITE_API_BASE_URL);
 
 export async function createPlan(request: PlanRequest): Promise<PlanResponse> {
-  const response = await fetch(`${baseUrl}/plans`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(request) });
+  const response = await fetch(`${apiBaseUrl}/plans`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(request) });
   if (!response.ok) {
     const body = await response.json().catch(() => ({}));
     throw new Error(body.detail ?? `Plan request failed (${response.status})`);
@@ -44,13 +50,13 @@ export async function createPlan(request: PlanRequest): Promise<PlanResponse> {
 }
 
 export async function clearConversation(id: string): Promise<void> {
-  const response = await fetch(`${baseUrl}/conversations/${id}`, { method: 'DELETE' });
+  const response = await fetch(`${apiBaseUrl}/conversations/${id}`, { method: 'DELETE' });
   if (!response.ok && response.status !== 404) throw new Error(`Clear request failed (${response.status})`);
 }
 
 export async function reverseGeocode(latitude: number, longitude: number): Promise<string> {
   const params = new URLSearchParams({ latitude: String(latitude), longitude: String(longitude) });
-  const response = await fetch(`${baseUrl}/location/reverse-geocode?${params}`);
+  const response = await fetch(`${apiBaseUrl}/location/reverse-geocode?${params}`);
   const body = await response.json().catch(() => ({}));
   if (!response.ok) throw new Error(body.detail ?? 'Could not find a readable address for your location.');
   return body.formatted_address as string;

@@ -7,7 +7,7 @@ class Settings(BaseSettings):
     app_env: str = "development"
     database_url: str = "postgresql+psycopg://postgres:change_me@localhost:5432/what_can_i_do"
     direct_database_url: str = ""
-    cors_origins: str = "http://localhost:5173"
+    cors_origins: str = "http://localhost:5173,https://markyourmoments.vercel.app"
     provider_api_keys: str = ""
     google_maps_api_key: str = ""
     google_maps_api_keys: str = ""
@@ -20,7 +20,7 @@ class Settings(BaseSettings):
 
     @property
     def cors_origin_list(self) -> list[str]:
-        return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]
+        return [origin.strip().rstrip("/") for origin in self.cors_origins.split(",") if origin.strip()]
 
 
 settings = Settings()

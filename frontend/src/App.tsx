@@ -1,9 +1,9 @@
 import { FormEvent, useEffect, useState } from 'react';
-import { clearConversation, createPlan, PlanRequest, PlanResponse, reverseGeocode } from './api/client';
+import { apiBaseUrl, clearConversation, createPlan, PlanRequest, PlanResponse, reverseGeocode } from './api/client';
 
 type Criteria = Omit<PlanRequest, 'conversation_id' | 'message' | 'locale'>;
 type Turn = { role: string; text: string; created_at: string; criteria?: Criteria | null };
-const api = import.meta.env.VITE_API_BASE_URL ?? '/api/v1';
+const api = apiBaseUrl;
 const SESSION_KEY = 'what-can-i-do-conversation-id';
 const money = (value: number, currency: string) => new Intl.NumberFormat(undefined, { style: 'currency', currency, maximumFractionDigits: 0 }).format(value);
 
